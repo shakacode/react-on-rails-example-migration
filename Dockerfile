@@ -2,8 +2,8 @@ ARG RUBY_VERSION=3.4.13
 
 # Node and Ruby base images share the same Debian release so that glibc, libssl, and
 # other system libraries line up between stages.
-FROM docker.io/library/node:22-bookworm-slim AS node
-FROM ruby:$RUBY_VERSION-slim-bookworm
+FROM docker.io/library/node:22-trixie-slim AS node
+FROM ruby:$RUBY_VERSION-slim-trixie
 
 # Yarn Classic / pnpm fallbacks for projects that haven't adopted corepack via
 # `packageManager` in package.json. Override at build time (`--build-arg=YARN_CLASSIC_VERSION=...`)
